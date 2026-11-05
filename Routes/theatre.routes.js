@@ -6,6 +6,7 @@ const routes = (app) => {
     app.get("/mba/api/v1/theatres/:id", theatreController.getTheatre);
     app.get("/mba/api/v1/theatres", theatreController.getTheatres );
     app.delete("/mba/api/v1/theatres/:id", theatreController.destroy);
+    app.patch("/mba/api/v1/theates/:id/movies", theatreMiddleware.validateUpdateMoviesRequest, theatreController.updateMovies);
 }
 
 module.exports = routes;
