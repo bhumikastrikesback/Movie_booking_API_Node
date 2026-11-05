@@ -41,8 +41,21 @@ const getTheatre = async (id) => {
     }
 }
 
-const getAllTheatres = async () => {
+const getAllTheatres = async (data) => {
     try {
+        let query = {};
+        if(data && data.city) {
+            //this checka if city is present in query params or Not
+            query.city = data.city;
+        } 
+        if(data && data.pincode) {
+            //this checks if pincode is present in query params or not
+            query.pincode = data.pincode;
+        }
+        if(data && data.name) {
+            query.name = data.name;
+        }
+        console.log(query);
         const response = await Theatre.find({});
         return response;
     } catch(error) {
