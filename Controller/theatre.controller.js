@@ -80,7 +80,6 @@ const updateMovies = async(req, res) => {
         return res.status(200).jason(successResponseBody);
 
     } catch(error) {
-        console.log(error);
         errorResponseBody.err = error;
         return res.status(500).json(errorResponseBody);
     }
