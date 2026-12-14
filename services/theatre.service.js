@@ -44,6 +44,7 @@ const getTheatre = async (id) => {
 const getAllTheatres = async (data) => {
     try {
         let query = {};
+        let pagination = {};
         if(data && data.city) {
             //this checka if city is present in query params or Not
             query.city = data.city;
@@ -55,8 +56,19 @@ const getAllTheatres = async (data) => {
         if(data && data.name) {
             query.name = data.name;
         }
-        console.log(query);
-        const response = await Theatre.find({});
+        if(data && data.limit) {
+            pagination.limit = data.limit;
+        }
+        if (data && data.skip) {
+            let perPage;
+            if (data.perPage) {
+              perPage = data.perPage;
+            } else {
+              perPage = 3;
+            }
+            pagination.skip = data.skip * perPage;
+          }
+        const response = await Theatre.find(query,{}, pagination);
         return response;
     } catch(error) {
         console.log(error);
