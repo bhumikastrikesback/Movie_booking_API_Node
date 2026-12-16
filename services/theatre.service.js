@@ -1,5 +1,6 @@
 const { model } = require("mongoose");
 const Theatre = require("../models/theatre.model");
+const Movie = require("../models/movie.model");
 
 /*
     params data => object containing details of the theatre to be created
@@ -55,6 +56,9 @@ const getAllTheatres = async (data) => {
         }
         if(data && data.name) {
             query.name = data.name;
+        }
+        if(data && data.movieId) {
+            query.movies = {$all: data.movieId};
         }
         if(data && data.limit) {
             pagination.limit = data.limit;
