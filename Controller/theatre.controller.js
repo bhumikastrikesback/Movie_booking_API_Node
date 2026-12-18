@@ -126,6 +126,17 @@ const update = async (req, res) => {
     }
   }
 
+  const checkMovie = async (req, res) => {
+    try {
+        const response = await theatreService.checkMovieInATheatre(req.params.theatreId, req.params.MovieId);
+        successResponseBody.message = "succesfully checked if the movie is running in theatre";
+        return res.status(200).json(successResponseBody);
+    } catch (error) {
+        errorResponseBody.data = error;
+        return res.status(500).json(errorResponseBody);
+    }
+  }
+
 module.exports = {
     create,
     getTheatre,
@@ -133,5 +144,6 @@ module.exports = {
     destroy,
     updateMovies,
     update,
-    getMovies
+    getMovies,
+    checkMovie
 }
