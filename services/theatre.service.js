@@ -154,6 +154,22 @@ const updateTheatre = async (id, data) => {
       throw error;
     }
   }
+
+  const getMoviesInATheatre = async(id) => {
+    try {
+        const theatre = await Theatre.findById(id, {name:1, movies:1, address:1}).populate('movies');
+        if(!theatre) {
+            return {
+                err : "no theatre found with the given id",
+                code : 404
+            }
+        }
+        return theatre;
+    } catch(error) {
+        console.log(error);
+        throw error;
+    }
+  }
   
 
 module.exports = {
@@ -162,5 +178,6 @@ module.exports = {
     getAllTheatres,
     deleteTheatre,
     updateMoviesInTheatres,
-    updateTheatre
+    updateTheatre,
+    getMoviesInATheatre
 }
