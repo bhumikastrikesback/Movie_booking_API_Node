@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 
 const movieRoutes = require('./Routes/movie.routes');
 const theatreRoutes = require("./Routes/theatre.routes");
+const authRoutes = require('./Routes/auth.routes');
 
 env.config();
 const app = express(); //express app object
@@ -14,8 +15,9 @@ app.use(bodyParser.json());
 
 mongoose.set('debug', true);
 
-movieRoutes(app);
+movieRoutes(app); //invoking movie routes
 theatreRoutes(app); //invoking theatres routes
+authRoutes(app); //invoking auth routes
 
 
 app.listen(process.env.PORT, async () => {
