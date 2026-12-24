@@ -1,5 +1,11 @@
 const {errorResponseBody} = require('../utils/responsebody');
 
+/*
+    validator for user signUp
+    req --> http request object
+    res --> http respond object
+    next --> next middleware
+*/
 const validateSignUpRequest = async(req, res, next) => {
     //validate name of the user
     if(!req.body.name) {
@@ -20,6 +26,31 @@ const validateSignUpRequest = async(req, res, next) => {
     next();
 }
 
+/*
+    validator for user signIn request
+    req --> http request object
+    res --> http respond object
+    next --> next validator
+*/
+
+const validateSignInRequest = async(req, res, next) => {
+   // validate user email presence
+   if(!req.body.email) {
+        errorResponseBody.err = "No email provided for sign in";
+        return res.status(400).json(errorResponseBody);
+    }
+
+    // validate user password presence
+    if(!req.body.password) {
+        errorResponseBody.err = "No password provided for sign in";
+        return res.status(400).json(errorResponseBody);
+    }
+
+    // request is valid
+    next();
+}
+
 module.exports = {
-    validateSignUpRequest
+    validateSignUpRequest,
+    validateSignInRequest
 }
