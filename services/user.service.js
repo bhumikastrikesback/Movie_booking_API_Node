@@ -18,7 +18,23 @@ const createUser = async(data) => {
     }
 }
 
+const getUserByEmail = async(email) => {
+    try {
+        const response = await User.findOne({
+            email: email
+        });
+        if(!response) {
+            throw {err: "no user found for the given email", code: 404};
+        }
+        return response;
+    } catch(error) {
+        console.log(error);
+        throw error;
+    }
+}
+
 
 module.exports = {
-    createUser
+    createUser,
+    getUserByEmail
 }
