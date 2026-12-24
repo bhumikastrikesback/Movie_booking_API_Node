@@ -38,6 +38,16 @@ userSchema.pre('save', async function() {
     const hash = await bcrypt.hash(this.password, 10);
     this.password = hash;
 });
+/*
+plainpassword ==> input password given by the user in signin request
+
+--> returns boolean whether passwords are same or not 
+*/
+userSchema.methods.isValidPassword = async function (plainPassword) {
+    const currUser = this;
+    const compare = await bcrypt.compare(plainPassword, currUser.password);
+    return compare;
+};
 
 
 const User = mongoose.model("User", userSchema);
