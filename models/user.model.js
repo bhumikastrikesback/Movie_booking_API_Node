@@ -22,13 +22,22 @@ const userSchema = new mongoose.Schema({
     userRole: {
         type: String,
         required: true,
-        default:"CUSTOMER"
+        enum: {
+            values: ["CUSTOMER", "CLIENT", "ADMIN"],
+            message: "Invalid role for user"
+        },
+        default: "CUSTOMER"
     },
     userStatus: {
         type: String,
         required: true,
+        enum: {
+            values: ["APPROVED", "PENDING", "REJECTED"],
+            message: "Invalid status for user"
+        },
         default: "APPROVED"
     }
+    
 }, {timestamps: true});
 
 
