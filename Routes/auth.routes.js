@@ -4,6 +4,7 @@ const authMiddleware = require('../middlewares/auth.middleware');
 const routes = (app) => {
     app.post('/mba/api/v1/auth/signUp', authMiddleware.validateSignUpRequest , authController.signUp);
     app.post('/mba/api/v1/auth/signIn', authMiddleware.validateSignInRequest ,authController.signIn);
+    app.patch("/mba/api/v1/auth/reset", authMiddleware.isAuthenticated, authController.resetPassword);
 }
 
 module.exports = routes;

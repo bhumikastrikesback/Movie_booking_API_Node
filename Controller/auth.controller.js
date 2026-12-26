@@ -48,7 +48,32 @@ const signIn = async(req, res) => {
     }
 }
 
+const resetPassword = async (req, res) => {
+    try {
+        const user = await userService.getUserById(req.user);
+        const isOldPasswordCorrect = await user.isValidPassword(req.body.oldPassword);
+        if (!isOldPasswordCorrect) {
+            throw { err: "invalid password please enter the password again", code: 403 };
+        }
+        user.password = req.body.newPassword;
+        await user.save();
+        successResponseBody.data = { id: user._id, email: user.email };
+        successResponseBody.message = "successfully updated the password for the given user";
+        return res.status(200).json(successResponseBody);
+    } catch (error) {
+        console.log("Reset password error:", error);
+        if (error.err) {
+            errorResponseBody.err = error.err;
+            return res.status(error.code || 400).json(errorResponseBody);
+        }
+        errorResponseBody.err = error.message || error;
+        return res.status(500).json(errorResponseBody);
+    }
+};
+
+
 module.exports = {
     signUp,
-    signIn
+    signIn,
+    resetPassword
 }
