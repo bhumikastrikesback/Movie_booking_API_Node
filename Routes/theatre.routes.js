@@ -28,15 +28,19 @@ const routes = (app) => {
         authMiddleware.isAdminOrClient,
         theatreController.destroy
     );
-
+    //UPDATE
     app.patch(
         "/mba/api/v1/theates/:id/movies", 
-        theatreMiddleware.validateUpdateMoviesRequest, 
+        theatreMiddleware.validateUpdateMoviesRequest,
+        authMiddleware.isAuthenticated,
+        authMiddleware.isAdminOrClient,
         theatreController.updateMovies
     );
-
+    //UPDATE
     app.patch(
         "/mba/api/v1/theatres/:id",
+        authMiddleware.isAuthenticated,
+        authMiddleware.isAdminOrClient,
         theatreController.update
     );
 
