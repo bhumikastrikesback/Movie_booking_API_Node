@@ -21,10 +21,11 @@ const routes = (app) => {
         "/mba/api/v1/theatres", 
         theatreController.getTheatres
     );
-
+    //DELETE
     app.delete(
         "/mba/api/v1/theatres/:id",
         authMiddleware.isAuthenticated,
+        authMiddleware.isAdminOrClient,
         theatreController.destroy
     );
 

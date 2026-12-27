@@ -90,7 +90,7 @@ const deleteTheatre = async(id) => {
     try {
         const response = await Theatre.findByIdAndDelete(id);
         if(!response) {
-            return {
+            throw {
                 err: "no record of theatre",
                 code: STATUS.NOT_FOUND
             }
