@@ -1,14 +1,49 @@
 const movieController = require('../Controller/movie.controller');
 const movieMiddleware = require('../middlewares/movie.middleware');
+const authMiddleware = require('../middlewares/auth.middleware');
 
 const routes = (app) => {
     //routes function takes express app object as parameter
-    app.post('/mba/api/v1/movies',movieMiddleware.validateMovieCreateRequest, movieController.createMovie);
-    app.delete('/mba/api/v1/movies/:id', movieController.deleteMovie);
-    app.get('/mba/api/v1/movies/:id', movieController.getMovie);
-    app.put('/mba/api/v1/movies/:id', movieController.updateMovie);
-    app.patch('/mba/api/v1/movies/:id', movieController.updateMovie);
-    app.get('/mba/api/v1/movies', movieController.getMovies);
+
+
+    //CREATE
+    app.post(
+        '/mba/api/v1/movies',
+        movieMiddleware.validateMovieCreateRequest,
+        authMiddleware.isAuthenticated,
+        authMiddleware.isAdminOrClient,
+        movieController.createMovie
+    );
+
+    //DELETE
+    app.delete(
+        '/mba/api/v1/movies/:id',
+        movieController.deleteMovie
+    );
+
+    //READ
+    app.get(
+        '/mba/api/v1/movies/:id',
+        movieController.getMovie
+    );
+
+    //UPDATE
+    app.put(
+        '/mba/api/v1/movies/:id',
+        movieController.updateMovie
+    );
+
+    //UPDATE
+    app.patch(
+        '/mba/api/v1/movies/:id',
+        movieController.updateMovie
+    );
+
+    //READ
+    app.get(
+        '/mba/api/v1/movies',
+        movieController.getMovies
+    );
 
 }
 
