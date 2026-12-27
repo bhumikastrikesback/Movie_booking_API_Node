@@ -12,7 +12,7 @@ const update = async (req, res) => {
         console.log(error);
         if (error.err) {
             errorResponseBody.err = error.err;
-            return res.status(error.code || 400).json(errorResponseBody);
+            return res.status(error.code || STATUS.BAD_REQUEST).json(errorResponseBody);
         }
         errorResponseBody.err = error.message || error;
         return res.status(STATUS.INTERNAL_SERVER_ERROR).json(errorResponseBody);
