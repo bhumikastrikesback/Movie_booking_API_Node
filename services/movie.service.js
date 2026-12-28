@@ -48,7 +48,7 @@ const deleteMovie = async(id) => {
 const getMovieById = async(id) => {
     const movie = await Movie.findById(id);
     if(!movie) {
-        return {
+        throw {
             err: "No movie found for the corresponding id",
             code: STATUS.NOT_FOUND
         }
@@ -92,7 +92,7 @@ const fetchMovies = async(filter) => {
     }
     let movies = await Movie.find(query);
     if(movies.length === 0) {
-        return {
+        throw {
             err: "Not able to find queried movies",
             code: STATUS.NOT_FOUND
         }
