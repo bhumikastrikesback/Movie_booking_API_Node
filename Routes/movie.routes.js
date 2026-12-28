@@ -32,12 +32,16 @@ const routes = (app) => {
     //UPDATE
     app.put(
         '/mba/api/v1/movies/:id',
+        authMiddleware.isAuthenticated,
+        authMiddleware.isAdminOrClient,
         movieController.updateMovie
     );
 
     //UPDATE
     app.patch(
         '/mba/api/v1/movies/:id',
+        authMiddleware.isAuthenticated,
+        authMiddleware.isAdminOrClient,
         movieController.updateMovie
     );
 

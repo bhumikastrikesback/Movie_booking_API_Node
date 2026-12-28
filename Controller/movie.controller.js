@@ -54,14 +54,12 @@ const updateMovie = async(req, res) =>{
     try {
         const response = await movieservice.updateMovie(req.params.id, req.body);
         sucessResponseBody.data = response;
-        if(response.err) {
-            errorResponseBody.err = response.err;
-            errorResponseBody.message = "The updates we are trying to apply doesnt validate the schema";
-            return res.status(response.code).json(errorResponseBody);
-        }
         return res.status(STATUS.CREATED).json(successResponseBody);
-    } catch(err) {
-        console.log(err);
+    } catch(error) {
+        if(error.err) {
+            errorResponseBody.err = error.err;
+            return res.status(error.code).json(errorResponseBody);
+        }
         errorResponseBody.err = err;
         return res.status(STATUS.INTERNAL_SERVER_ERROR).json(errorResponseBody);
     }
