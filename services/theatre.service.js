@@ -1,6 +1,7 @@
-const { model } = require("mongoose");
+const { model, STATES } = require("mongoose");
 const Theatre = require("../models/theatre.model");
 const Movie = require("../models/movie.model");
+const { STATUS } = require("../utils/constants");
 
 /*
     params data => object containing details of the theatre to be created
@@ -17,7 +18,7 @@ const createTheatre = async(data) => {
             Object.keys(error.errors).forEach((key) => {
                 err[key] = error.errors[key].message;
             });
-            return {err: err, code: 422};
+            throw {err: err, code: STATUS.UNPROCESSABLE_ENTITY};
         }
         console.log(error);
         throw err;
@@ -30,9 +31,9 @@ const getTheatre = async (id) => {
     try {
         const response = await Theatre.findById(id);
         if(! response) {
-            return {
+            throw {
                 err: "No theatre found for the given id",
-                code: 404
+                code: STATUS.NOT_FOUND
             }
         }
         return response;
@@ -89,9 +90,9 @@ const deleteTheatre = async(id) => {
     try {
         const response = await Theatre.findByIdAndDelete(id);
         if(!response) {
-            return {
+            throw {
                 err: "no record of theatre",
-                code: 404
+                code: STATUS.NOT_FOUND
             }
         }
         return response;
@@ -126,8 +127,8 @@ const updateMoviesInTheatres = async (theatreId, movieIds, insert) => {
 
     } catch(error) {
         if(error.name == "TypeError") {
-            return {
-                code: 404,
+            throw {
+                code: STATUS.NOT_FOUND,
                 err: "no theatre found for the given id"
             }
         }
@@ -149,7 +150,7 @@ const updateTheatre = async (id, data) => {
         Object.keys(error.errors).forEach((key) => {
           err[key] = error.errors[key].message;
         });
-        return { err: err, code: 422 };
+        throw { err: err, code: STATUS.UNPROCESSABLE_ENTITY };
       }
       throw error;
     }
@@ -159,9 +160,9 @@ const updateTheatre = async (id, data) => {
     try {
         const theatre = await Theatre.findById(id, {name:1, movies:1, address:1}).populate('movies');
         if(!theatre) {
-            return {
+            throw {
                 err : "no theatre found with the given id",
-                code : 404
+                code : STATUS.NOT_FOUND
             }
         }
         return theatre;
@@ -177,7 +178,7 @@ const updateTheatre = async (id, data) => {
         if(!response) {
             return {
                 err: "No such theatre found for the given id",
-                code: 404
+                code: STATUS.NOT_FOUND
             }
         }
         return response.movies.indexOf(movieId) != -1;
