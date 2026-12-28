@@ -1,4 +1,5 @@
 const Movie = require('../models/movie.model');
+const {STATUS} = require('../utils/constants');
 
 /*
     param data => object containing details of the new movie to be created
@@ -15,7 +16,7 @@ const createMovie = async(data) => {
             Object.keys(error.errors).forEach((key) => {
                 err[key] = error.errors[key].message;
             });
-            return {err: err, code: 422};
+            throw {err: err, code: STATUS.UNPROCESSABLE_ENTITY};
         } else {
             throw error;
         }
@@ -32,7 +33,7 @@ const deleteMovie = async(id) => {
         if(!response) {
             return {
                 err: "No movie record found for the id provided",
-                code: 404
+                code: STATUS.NOT_FOUND
             }
         }
         return response;
@@ -49,7 +50,7 @@ const getMovieById = async(id) => {
     if(!movie) {
         return {
             err: "No movie found for the corresponding id",
-            code: 404
+            code: STATUS.NOT_FOUND
         }
     };
 
@@ -71,7 +72,7 @@ const updateMovie = async(id, data) => {
             Object.keys(error.errors).forEach((key) => {
                 err[key] = error.errors[key].message;
             });
-            return {err: err, code: 422};
+            return {err: err, code: STATUS.UNPROCESSABLE_ENTITY};
         } else {
             throw error;
         }
@@ -93,7 +94,7 @@ const fetchMovies = async(filter) => {
     if(movies.length === 0) {
         return {
             err: "Not able to find queried movies",
-            code: 404
+            code: STATUS.NOT_FOUND
         }
     }
     
