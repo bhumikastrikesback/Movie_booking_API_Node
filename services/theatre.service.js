@@ -127,7 +127,7 @@ const updateMoviesInTheatres = async (theatreId, movieIds, insert) => {
 
     } catch(error) {
         if(error.name == "TypeError") {
-            return {
+            throw {
                 code: STATUS.NOT_FOUND,
                 err: "no theatre found for the given id"
             }
@@ -150,7 +150,7 @@ const updateTheatre = async (id, data) => {
         Object.keys(error.errors).forEach((key) => {
           err[key] = error.errors[key].message;
         });
-        return { err: err, code: STATUS.UNPROCESSABLE_ENTITY };
+        throw { err: err, code: STATUS.UNPROCESSABLE_ENTITY };
       }
       throw error;
     }
@@ -160,7 +160,7 @@ const updateTheatre = async (id, data) => {
     try {
         const theatre = await Theatre.findById(id, {name:1, movies:1, address:1}).populate('movies');
         if(!theatre) {
-            return {
+            throw {
                 err : "no theatre found with the given id",
                 code : STATUS.NOT_FOUND
             }

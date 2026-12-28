@@ -70,16 +70,15 @@ const updateMovies = async(req, res) => {
             req.body.movieIds,
             req.body.insert
         );
-        if(response.err) {
-            errorResponseBody.err = response.err;
-            return res.status(response.code).json(errorResponseBody);
-        }
-
         successResponseBody.data = response;
         successResponseBody.message = "sucessfully updated movies in the theatre";
         return res.status(STATUS.OK).jason(successResponseBody);
 
     } catch(error) {
+        if(error.err) {
+            errorResponseBody.err = error.err;
+            return res.status(error.code).json(errorResponseBody);
+        }
         errorResponseBody.err = error;
         return res.status(STATUS.INTERNAL_SERVER_ERROR).json(errorResponseBody);
     }
@@ -93,17 +92,14 @@ const update = async (req, res) => {
         errorResponseBody.err = "No theatre found for the given ID";
         return res.status(STATUS.NOT_FOUND).json(errorResponseBody);
       }
-  
-      if (response.err) {
-        errorResponseBody.err = response.err;
-        return res.status(response.code).json(errorResponseBody);
-      }
-  
       successResponseBody.data = response;
       successResponseBody.message = "Successfully updated the theatre";
       return res.status(STATUS.OK).json(successResponseBody);
     } catch (error) {
-      console.log(error);
+        if(error.err) {
+            errorResponseBody.err = error.err;
+            return res.status(error.code).json(errorResponseBody);
+        }
       errorResponseBody.err = error;
       return res.status(STATUS.INTERNAL_SERVER_ERROR).json(errorResponseBody);
     }
@@ -111,18 +107,17 @@ const update = async (req, res) => {
   const getMovies = async (req, res) => {
     try {
         const response = await theatreService.getMoviesInATheatre(req.params.id);
-        if(response.err) {
-            errorResponseBody.err = error;
-            return res.status(response.code).json(errorResponseBody);
-        }
         successResponseBody.data = response;
         successResponseBody.message = "Successfully fetched the movies for the theatre";
         return res.status(STATUS.OK).json(successResponseBody);
 
     } catch (error) {
-        console.error("Error in getMoviesInATheatre:", error);
-      errorResponseBody.err = error;
-      return res.status(STATUS.INTERNAL_SERVER_ERROR).json(errorResponseBody);
+        if(error.err) {
+            errorResponseBody.err = error.err;
+            return res.status(error.code).json(errorResponseBody);
+        }
+        errorResponseBody.err = error;
+        return res.status(STATUS.INTERNAL_SERVER_ERROR).json(errorResponseBody);
     }
   }
 
