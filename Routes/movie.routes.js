@@ -18,6 +18,8 @@ const routes = (app) => {
     //DELETE
     app.delete(
         '/mba/api/v1/movies/:id',
+        authMiddleware.isAuthenticated,
+        authMiddleware.isAdminOrClient,
         movieController.deleteMovie
     );
 

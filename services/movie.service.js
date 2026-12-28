@@ -31,7 +31,7 @@ const deleteMovie = async(id) => {
     try {
         const response = await Movie.findByIdAndDelete(id);
         if(!response) {
-            return {
+            throw {
                 err: "No movie record found for the id provided",
                 code: STATUS.NOT_FOUND
             }
